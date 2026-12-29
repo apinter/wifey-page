@@ -1,0 +1,23 @@
+baseURL = "https://example.com/"
+locale = "en-us"
+title = "Anya | Yoga & mindful movement"
+enableRobotsTXT = true
+
+[params]
+  name = "Anya"
+  description = "Thoughtful yoga and mindful movement for coming home to yourself."
+  email = "hello@example.com"
+
+[menus]
+  [[menus.main]]
+    name = "The practice"
+    url = "/#practice"
+    weight = 10
+  [[menus.main]]
+    name = "Offerings"
+    url = "/#offerings"
+    weight = 20
+  [[menus.main]]
+    name = "Journal"
+    pageRef = "/journal"
+    weight = 30
