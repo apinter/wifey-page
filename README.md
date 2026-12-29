@@ -23,9 +23,12 @@ The site also works under a subdirectory, for example
 - Edit `hugo.toml` for the site name, description, email and navigation.
 - Edit `data/home.yaml` for the landing-page text and offerings. The email
   buttons use the address in `hugo.toml`.
-- Replace `static/images/practice.svg` with your own image if you like; update
-  the image path and alternative text in `data/home.yaml`. The included
-  illustration is original and can be freely modified.
+- Replace the banners (`sunrise.svg` and `dusk.svg` in `static/images/`) with
+  your own images if you like; update the paths and alternative text in
+  `data/home.yaml`. The included illustrations are original and can be freely
+  modified.
+- Offering banner colors are `marigold`, `coral` or `rose`, set per item in
+  `data/home.yaml`.
 - Add a page with `hugo new content/about.md`, then add it to the menu in
   `hugo.toml` if desired. Markdown pages use the default single-page template.
 - Add journal entries with `hugo new content/journal/my-post.md`. Set `draft`
@@ -40,7 +43,7 @@ automation, or external image requests.
 
 This preview branch includes a generated site in `docs/`. In repository
 **Settings → Pages**, select **Deploy from a branch**, choose
-`copilot/pages-preview` and `/docs`, and save. If GitHub Pages is available
+`copilot/sunrise-theme` and `/docs`, and save. If GitHub Pages is available
 for this private repository, the expected address is
 `https://apinter.github.io/wifey-page/`. Check the Pages visibility setting
 before enabling it: the published site may be publicly accessible even when

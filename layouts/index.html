@@ -1,60 +1,59 @@
 {{ define "main" }}
 {{ $home := hugo.Data.home }}
-<section class="hero shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-line"></span>{{ $home.hero.eyebrow }}</p>
-    <h1 id="hero-title">{{ $home.hero.title }}</h1>
-    <p class="hero-description">{{ $home.hero.text }}</p>
-    <a class="button button-dark" href="#practice">{{ $home.hero.button }} <span aria-hidden="true">↗</span></a>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="{{ $home.hero.image | relURL }}" alt="{{ $home.hero.image_alt }}" width="1600" height="900">
+  <div class="shell hero-copy">
+    <p class="eyebrow">{{ $home.hero.eyebrow }}</p>
+    <h1 id="hero-title">{{ $home.hero.title }} <em>{{ $home.hero.title_accent }}</em></h1>
+    <p class="hero-text">{{ $home.hero.text }}</p>
+    <div class="actions">
+      <a class="button button-sun" href="#offerings">{{ $home.hero.button }}</a>
+      <a class="button button-ghost" href="mailto:{{ site.Params.email }}">{{ $home.hero.contact }}</a>
+    </div>
   </div>
-  <div class="hero-art">
-    <img src="{{ $home.hero.image | relURL }}" alt="{{ $home.hero.image_alt }}" width="800" height="920">
-    <div class="art-caption"><span>{{ $home.hero.caption }}</span><span aria-hidden="true">✳</span></div>
-  </div>
-  <div class="hero-bottom"><span>MOVE WITH INTENTION</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
 </section>
 
-<section class="intro section-pad" id="practice">
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    {{ range seq 3 }}{{ range $home.ribbon }}<span>{{ . }}</span><i>☀</i>{{ end }}{{ end }}
+  </div>
+</div>
+
+<section class="intro" id="practice">
   <div class="shell intro-grid">
-    <div><p class="eyebrow"><span class="eyebrow-line"></span>{{ $home.intro.eyebrow }}</p></div>
+    <div class="sun-badge" aria-hidden="true"></div>
     <div>
+      <p class="eyebrow">{{ $home.intro.eyebrow }}</p>
       <h2>{{ $home.intro.title }}</h2>
-      <p class="intro-text">{{ $home.intro.text }}</p>
+      <p class="large">{{ $home.intro.text }}</p>
       <p class="signature">{{ $home.intro.signature }}</p>
     </div>
-    <span class="intro-flower" aria-hidden="true">✳</span>
   </div>
 </section>
 
-<section class="offerings section-pad" id="offerings">
+<section class="offerings" id="offerings" aria-labelledby="offerings-title">
+  <h2 class="shell" id="offerings-title">{{ $home.offerings.title }}</h2>
+  {{ range $home.offerings.items }}
+  <article class="band band-{{ .color }}">
+    <div class="shell band-inner">
+      <h3>{{ .title }}</h3>
+      <p>{{ .description }}</p>
+      <span class="pill">{{ .detail }}</span>
+    </div>
+  </article>
+  {{ end }}
+</section>
+
+<section class="quote">
+  <img src="{{ $home.quote.image | relURL }}" alt="" width="1600" height="600" loading="lazy">
+  <p class="shell">{{ $home.quote.text }}</p>
+</section>
+
+<section class="closing">
   <div class="shell">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span>{{ $home.offerings.eyebrow }}</p>
-        <h2>{{ $home.offerings.title }}</h2>
-      </div>
-      <p>{{ $home.offerings.text }}</p>
-    </div>
-    <div class="offering-grid">
-      {{ range $home.offerings.items }}
-      <article class="offering-card">
-        <div class="card-top"><span>{{ .number }}</span><span aria-hidden="true">✳</span></div>
-        <h3>{{ .title }}</h3>
-        <p>{{ .description }}</p>
-        <div class="card-detail">{{ .detail }} <span aria-hidden="true">↗</span></div>
-      </article>
-      {{ end }}
-    </div>
-  </div>
-</section>
-
-<section class="closing section-pad">
-  <div class="shell closing-inner">
-    <span class="closing-flower" aria-hidden="true">✳</span>
-    <p class="eyebrow">{{ $home.closing.eyebrow }}</p>
     <h2>{{ $home.closing.title }}</h2>
-    <p>{{ $home.closing.text }}</p>
-    <a class="button button-light" href="mailto:{{ site.Params.email }}">{{ $home.closing.button }} <span aria-hidden="true">↗</span></a>
+    <p class="large">{{ $home.closing.text }}</p>
+    <a class="button button-plum" href="mailto:{{ site.Params.email }}">{{ $home.closing.button }}</a>
   </div>
 </section>
 {{ end }}
