@@ -34,4 +34,24 @@ The site also works under a subdirectory, for example
 - Adjust the colors and typography in `assets/css/main.css`.
 
 The site uses system fonts and ships without analytics, forms, deployment
-configuration, or external image requests.
+automation, or external image requests.
+
+## GitHub Pages preview
+
+This preview branch includes a generated site in `docs/`. In repository
+**Settings → Pages**, select **Deploy from a branch**, choose
+`copilot/pages-preview` and `/docs`, and save. If GitHub Pages is available
+for this private repository, the expected address is
+`https://apinter.github.io/wifey-page/`. Check the Pages visibility setting
+before enabling it: the published site may be publicly accessible even when
+the repository is private.
+
+After changing the source on this branch, rebuild and commit `docs/`:
+
+```sh
+hugo --minify --cleanDestinationDir --baseURL https://apinter.github.io/wifey-page/ --destination docs
+```
+
+The `docs/` directory is generated output; the command removes stale files
+from it. Merge or copy source changes from the main site branch before
+rebuilding if you want to update the preview.
