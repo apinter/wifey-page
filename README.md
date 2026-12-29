@@ -7,7 +7,7 @@ entries are examples: make them your own before publishing.
 
 ## Get started
 
-Install [Hugo](https://gohugo.io/installation/) (version 0.123.7 or newer), then:
+Install [Hugo](https://gohugo.io/installation/) (version 0.158.0 or newer), then:
 
 ```sh
 hugo server -D
