@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{ $home := site.Data.home }}
+<section class="hero shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span>{{ $home.hero.eyebrow }}</p>
+    <h1 id="hero-title">{{ $home.hero.title }}</h1>
+    <p class="hero-description">{{ $home.hero.text }}</p>
+    <a class="button button-dark" href="#practice">{{ $home.hero.button }} <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-art">
+    <img src="{{ $home.hero.image | relURL }}" alt="{{ $home.hero.image_alt }}" width="800" height="920">
+    <div class="art-caption"><span>{{ $home.hero.caption }}</span><span aria-hidden="true">✳</span></div>
+  </div>
+  <div class="hero-bottom"><span>MOVE WITH INTENTION</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+</section>
+
+<section class="intro section-pad" id="practice">
+  <div class="shell intro-grid">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span>{{ $home.intro.eyebrow }}</p></div>
+    <div>
+      <h2>{{ $home.intro.title }}</h2>
+      <p class="intro-text">{{ $home.intro.text }}</p>
+      <p class="signature">{{ $home.intro.signature }}</p>
+    </div>
+    <span class="intro-flower" aria-hidden="true">✳</span>
+  </div>
+</section>
+
+<section class="offerings section-pad" id="offerings">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span>{{ $home.offerings.eyebrow }}</p>
+        <h2>{{ $home.offerings.title }}</h2>
+      </div>
+      <p>{{ $home.offerings.text }}</p>
+    </div>
+    <div class="offering-grid">
+      {{ range $home.offerings.items }}
+      <article class="offering-card">
+        <div class="card-top"><span>{{ .number }}</span><span aria-hidden="true">✳</span></div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .description }}</p>
+        <div class="card-detail">{{ .detail }} <span aria-hidden="true">↗</span></div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="closing section-pad">
+  <div class="shell closing-inner">
+    <span class="closing-flower" aria-hidden="true">✳</span>
+    <p class="eyebrow">{{ $home.closing.eyebrow }}</p>
+    <h2>{{ $home.closing.title }}</h2>
+    <p>{{ $home.closing.text }}</p>
+    <a class="button button-light" href="mailto:{{ site.Params.email }}">{{ $home.closing.button }} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+{{ end }}
